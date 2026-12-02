@@ -1653,11 +1653,13 @@ def mount_flet_ui() -> None:
     try:
         import flet.fastapi as flet_fastapi
         from qdot_os_shell import main as qdot_flet_main
-
-        app.mount("/", flet_fastapi.app(qdot_flet_main))
-    except ImportError:
-        pass
-
+        flet_app = flet_fastapi.app(qdot_flet_main, assets_dir="assets")
+        app.mount("/", flet_app)
+    except Exception as exc:
+        from fastapi.responses import JSONResponse
+        @app.get("/")
+        async def _flet_mount_status():
+            return JSONResponse({"ok": False, "ui_mount_error": str(exc)})
 
 mount_flet_ui()
 
