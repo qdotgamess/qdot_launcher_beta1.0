@@ -442,7 +442,7 @@ async def http_exception_handler(_request: Request, exc: HTTPException) -> JSONR
 async def global_exception_handler(_request: Request, exc: Exception) -> JSONResponse:
     return JSONResponse(
         status_code=500,
-        content={"ok": False, "error": f"INTERNAL_SERVER_ERROR: {type(exc).__name__}"},
+        content={"ok": False, "error": f"INTERNAL_SERVER_ERROR: {type(exc).__name__}: {exc}"},
     )
 
 
