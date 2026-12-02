@@ -1690,3 +1690,11 @@ mount_flet_ui()
 
 if __name__ == "__main__":
     uvicorn.run("qdot_cloud_nexus:app", host="0.0.0.0", port=PORT, reload=False)
+
+
+try:
+    import flet.fastapi as _ff
+    import qdot_heist_intro as _intro_mod
+    app.mount("/intro", _ff.app(_intro_mod.main))
+except Exception as _e:
+    print("Intro preview mount error:", _e)
