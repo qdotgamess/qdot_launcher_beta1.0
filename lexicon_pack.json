@@ -1,0 +1,46 @@
+{
+  "en": {
+    "RAW_CURSE": [
+      "Fuck",
+      "Fucking",
+      "Dick"
+    ],
+    "HEAVY_ANGER": [
+      "Motherfucking",
+      "asshole",
+      "fuck fuck fuck"
+    ],
+    "STREET_INSULT": [
+      "nigga",
+      "pussy",
+      "shit"
+    ],
+    "BRUTAL_THREAT": [
+      "dead",
+      "go to grave",
+      "fuck your ****"
+    ]
+  },
+  "hi": {
+    "RAW_CURSE": [
+      "Madarchod",
+      "Bhoshda",
+      "Choda"
+    ],
+    "HEAVY_ANGER": [
+      "Ma Ki chut",
+      "Piklu Peng",
+      "Lund"
+    ],
+    "STREET_INSULT": [
+      "Saala",
+      "Laura",
+      "Chut"
+    ],
+    "BRUTAL_THREAT": [
+      "Marde",
+      "Pinku de pinku",
+      "chutmar"
+    ]
+  }
+}
