@@ -1,0 +1,15 @@
+{
+  "platform": "QDot Launcher OS",
+  "publisher": "QDot Games",
+  "release_channel": "beta-1.0",
+  "architecture": "cloud-first-ota",
+  "entry_point": "qdot_entry.py",
+  "cloud_nexus": "qdot_cloud_nexus:app",
+  "modules": {
+    "ui_shield": "qdot_obsidian_ui.py",
+    "boot_cinema": "qdot_boot_cinema.py",
+    "ota_bridge": "qdot_ota_bridge.py",
+    "probability_core": "qdot_prob_core.py",
+    "os_shell": "qdot_os_shell.py"
+  }
+}

@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.env
+*.secret
+*token*
+.DS_Store
+build/
+dist/

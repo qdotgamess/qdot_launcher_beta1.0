@@ -1,0 +1,41 @@
+[project]
+name = "qdot-launcher"
+version = "1.0.0"
+description = "QDot Launcher OS — Cloud-First Operating System & OTA Game Platform by QDot Games"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "LoyalWQ", email = "contact.qdotgames@gmail.com" }
+]
+dependencies = [
+    "flet==1.1.4",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "supabase>=2.9.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.9.0",
+    "python-dotenv>=1.0.1",
+]
+
+[tool.flet]
+org = "com.qdotgames"
+product = "QDot Launcher"
+copyright = "© 2026 QDot Games. All Rights Reserved."
+company = "QDot Games"
+
+[tool.flet.app]
+path = "."
+module = "qdot_entry"
+
+[tool.flet.android]
+package = "com.qdotgames.launcher"
+min_sdk_version = 24
+target_sdk_version = 34
+permissions = [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE",
+]
+
+[tool.flet.web]
+renderer = "canvaskit"
+route_url_strategy = "path"
