@@ -48,7 +48,7 @@ class QDotOSApp:
 
     def __init__(self, page: ft.Page) -> None:
         self.page = page
-        self.api_base = os.getenv("QDOT_API_URL", "http://127.0.0.1:10000").rstrip("/")
+        self.api_base = (os.getenv("QDOT_API_URL") or (f"http://127.0.0.1:{os.getenv('PORT')}" if os.getenv("PORT") else "https://onrender.com")).rstrip("/")
         self.player: dict[str, Any] | None = None
         self.equipped_badge: dict[str, Any] | None = None
         self.owned_games: list[dict[str, Any]] = []
@@ -267,17 +267,22 @@ class QDotOSApp:
             bind_email_tf = ft.TextField(label="Bind Recovery Email (Optional)", border_color=BORDER_SUBTLE, bgcolor=BG_OBSIDIAN)
 
             async def _save_email_and_enter() -> None:
-                if bind_email_tf.value and bind_email_tf.value.strip():
-                    await self._api_post(
-                        "/api/v2/auth/bind-email",
-                        {"username": username, "password": password, "recovery_email": bind_email_tf.value.strip()},
-                    )
+                try:
+                    if bind_email_tf.value and bind_email_tf.value.strip():
+                        await self._api_post(
+                            "/api/v2/auth/bind-email",
+                            {"username": username, "password": password, "recovery_email": bind_email_tf.value.strip()},
+                        )
+                except Exception:
+                    pass
                 safe_dialog_close(self.page)
                 self.render_shell()
+                self.page.update()
 
             def _skip_and_enter(_e: Any) -> None:
                 safe_dialog_close(self.page)
                 self.render_shell()
+                self.page.update()
 
             dlg = ft.AlertDialog(
                 modal=True,
