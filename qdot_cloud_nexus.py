@@ -1693,6 +1693,13 @@ try:
 except Exception as _e:
     print("Intro mount error:", _e)
 
+try:
+    import flet.fastapi as _ff2
+    import jord_ramond_game as _obt_mod
+    app.mount("/obt", _ff2.app(_obt_mod.main))
+except Exception as _e2:
+    print("OBT mount error:", _e2)
+
 mount_flet_ui()
 
 if __name__ == "__main__":
